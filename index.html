@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Central 🤣</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Meme Central 🤣</h1>
+            <p>The best memes on the internet</p>
+            <div class="header-controls">
+                <button class="btn btn-primary" onclick="openUploadModal()">+ Add New Meme</button>
+                <button class="btn btn-secondary" onclick="toggleTheme()">🌙 Dark Mode</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <button class="nav-btn active" onclick="filterMemes('all')">All</button>
+            <button class="nav-btn" onclick="filterMemes('funny')">Funny</button>
+            <button class="nav-btn" onclick="filterMemes('tech')">Tech</button>
+            <button class="nav-btn" onclick="filterMemes('animals')">Animals</button>
+        </div>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search memes..." onkeyup="searchMemes()">
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="meme-grid" id="memeGrid">
+            <!-- Meme cards will be generated here -->
+        </div>
+        <div class="no-results" id="noResults" style="display:none;">
+            <p>No memes found. Try a different search!</p>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeUploadModal()">&times;</span>
+            <h2>Upload a New Meme</h2>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="memeTitle">Title:</label>
+                    <input type="text" id="memeTitle" placeholder="Enter meme title" required>
+                </div>
+                <div class="form-group">
+                    <label for="memeDescription">Description:</label>
+                    <textarea id="memeDescription" placeholder="Enter meme description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="memeCategory">Category:</label>
+                    <select id="memeCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="funny">Funny</option>
+                        <option value="tech">Tech</option>
+                        <option value="animals">Animals</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="memeImage">Image URL:</label>
+                    <input type="url" id="memeImage" placeholder="Enter image URL" required>
+                </div>
+                <button type="submit" class="btn btn-primary" onclick="submitMeme(event)">Upload Meme</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Meme Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeDetailModal()">&times;</span>
+            <div class="detail-container">
+                <img id="detailImage" src="" alt="Meme" class="detail-image">
+                <div class="detail-info">
+                    <h2 id="detailTitle"></h2>
+                    <p id="detailDescription"></p>
+                    <div class="detail-actions">
+                        <button class="btn-icon" onclick="likeMeme()">👍 <span id="likeCount">0</span></button>
+                        <button class="btn-icon" onclick="shareOnTwitter()">🐦 Share</button>
+                        <button class="btn-icon" onclick="downloadMeme()">⬇️ Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Meme Central. Keep laughing!</p>
+        <p>Made with ❤️ by <a href="https://github.com/anujmainali45-cyber">@anujmainali45-cyber</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
